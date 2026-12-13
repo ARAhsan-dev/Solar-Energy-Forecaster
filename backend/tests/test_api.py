@@ -167,3 +167,9 @@ def test_sample_csv_download(client: TestClient) -> None:
     response = client.get("/api/sample/upload-csv")
     assert response.status_code == 200
     assert response.text.startswith("date,kwh")
+
+
+def test_sample_history_download(client: TestClient) -> None:
+    response = client.get("/api/sample/history-csv")
+    assert response.status_code == 200
+    assert response.text.startswith("date,kwh")

@@ -23,7 +23,7 @@ from ..schemas import (
     SavingsRequest,
     SavingsResponse,
 )
-from ..services import SAMPLE_UPLOAD_FILE, get_model, get_sample_model, history_daily, registry
+from ..services import SAMPLE_GENERATION_FILE, SAMPLE_UPLOAD_FILE, get_model, get_sample_model, history_daily, registry
 from .common import parse_system_field, read_generation_upload
 
 router = APIRouter(prefix="/api")
@@ -57,6 +57,12 @@ def geocode(q: str = Query(..., min_length=2, max_length=100, description="City 
 def sample_upload_csv() -> FileResponse:
     """Download the sample generation CSV used for the performance-check demo."""
     return FileResponse(SAMPLE_UPLOAD_FILE, media_type="text/csv", filename="sample_upload.csv")
+
+
+@router.get("/sample/history-csv", tags=["meta"], response_class=FileResponse)
+def sample_history_csv() -> FileResponse:
+    """Download the full 2-year synthetic history (for the "train on your data" demo)."""
+    return FileResponse(SAMPLE_GENERATION_FILE, media_type="text/csv", filename="sample_generation_lahore_4kwp.csv")
 
 
 @router.post("/forecast", response_model=ForecastResponse, tags=["forecast"])
